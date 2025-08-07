@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Feed Intro Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+        }
+        
+        .drone-feed-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 10000;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: block !important;
+        }
+        
+        .glitch-text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            opacity: 1 !important;
+        }
+        
+        .glitch-text {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-align: center;
+            position: relative;
+            animation: glitchText 2s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: "TAHLUS SYSTEM BOOTING...";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        
+        .glitch-text::before {
+            animation: glitchBefore 0.3s ease-in-out infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+        
+        .glitch-text::after {
+            animation: glitchAfter 0.3s ease-in-out infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitchText {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitchBefore {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(-2px, 2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(-2px, -2px); }
+        }
+        
+        @keyframes glitchAfter {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+        }
+        
+        .status-messages {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            opacity: 0;
+            text-align: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .status-message {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #00ff00;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 1rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: statusMessageIn 0.8s ease-out forwards;
+            text-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .status-message:nth-child(1) { 
+            animation: statusMessageIn 0.8s ease-out 0.5s forwards, statusGlitch 0.1s ease-in-out infinite;
+        }
+        .status-message:nth-child(2) { 
+            animation: statusMessageIn 0.8s ease-out 1.0s forwards, statusGlitch 0.1s ease-in-out infinite;
+        }
+        .status-message:nth-child(3) { 
+            animation: statusMessageIn 0.8s ease-out 1.5s forwards, statusGlitch 0.1s ease-in-out infinite;
+        }
+        .status-message:nth-child(4) { 
+            animation: statusMessageIn 0.8s ease-out 2.0s forwards, statusGlitch 0.1s ease-in-out infinite;
+        }
+        
+        @keyframes statusMessageIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes statusGlitch {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-1px); }
+            20% { transform: translateX(1px); }
+            30% { transform: translateX(-1px); }
+            40% { transform: translateX(1px); }
+            50% { transform: translateX(0); }
+        }
+        
+        .white-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 15;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes whiteFlash {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Military Drone Feed Intro -->
+    <div class="drone-feed-intro" id="droneFeedIntro">
+        <!-- Glitch Text Container -->
+        <div class="glitch-text-container" id="glitchTextContainer">
+            <div class="glitch-text" id="bootText">TAHLUS SYSTEM BOOTING...</div>
+        </div>
+        
+        <!-- White Flash -->
+        <div class="white-flash" id="whiteFlash"></div>
+        
+        <!-- Status Messages -->
+        <div class="status-messages" id="statusMessages">
+            <div class="status-message" id="linkEstablished">LINK ESTABLISHED</div>
+            <div class="status-message" id="droneStatus">DRONE STATUS: LIVE</div>
+            <div class="status-message" id="coordinates">COORDINATES: LAT 44.987, LONG -93.265</div>
+            <div class="status-message" id="altitude">ALTITUDE: 165 FT</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            
+            const droneFeedIntro = document.getElementById('droneFeedIntro');
+            const bootText = document.getElementById('bootText');
+            const glitchTextContainer = document.getElementById('glitchTextContainer');
+            const whiteFlash = document.getElementById('whiteFlash');
+            const statusMessages = document.getElementById('statusMessages');
+            
+            console.log('Elements found:', {
+                droneFeedIntro: !!droneFeedIntro,
+                bootText: !!bootText,
+                glitchTextContainer: !!glitchTextContainer,
+                whiteFlash: !!whiteFlash,
+                statusMessages: !!statusMessages
+            });
+            
+            // Set data-text attribute for glitch effect
+            if (bootText) {
+                bootText.setAttribute('data-text', bootText.textContent);
+                console.log('Set data-text attribute');
+            }
+            
+            // Make glitch text container visible immediately
+            if (glitchTextContainer) {
+                glitchTextContainer.style.opacity = '1';
+                glitchTextContainer.classList.add('visible');
+                console.log('Made glitch text container visible');
+            }
+            
+            // Sequence timing
+            setTimeout(() => {
+                console.log('Starting white flash...');
+                // White flash at 3 seconds
+                if (whiteFlash) {
+                    whiteFlash.style.animation = 'whiteFlash 0.2s ease-in-out';
+                    setTimeout(() => {
+                        whiteFlash.style.animation = '';
+                    }, 200);
+                }
+                
+                // Show status messages
+                if (statusMessages) {
+                    statusMessages.style.opacity = '1';
+                    console.log('Showing status messages');
+                }
+                
+                // Complete sequence after 5 seconds total
+                setTimeout(() => {
+                    console.log('Animation complete');
+                    droneFeedIntro.style.transition = 'opacity 1.5s ease-out';
+                    droneFeedIntro.style.opacity = '0';
+                }, 2000);
+                
+            }, 3000);
+        });
+    </script>
+</body>
+</html> 

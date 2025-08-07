@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahlus Labs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes ping {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+                    @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.5; }
+            }
+            
+            @keyframes droneFlight1 {
+                0% { transform: translate(0px, 0px); opacity: 1; }
+                25% { transform: translate(-15px, -46px); opacity: 1; }
+                35% { transform: translate(-21px, -65px); opacity: 0; }
+                100% { transform: translate(-79px, -204px); opacity: 0; }
+            }
+            
+            @keyframes droneFlight2 {
+                0% { transform: translate(0px, 0px); opacity: 1; }
+                25% { transform: translate(28px, -28px); opacity: 1; }
+                35% { transform: translate(39px, -39px); opacity: 0; }
+                100% { transform: translate(129px, -129px); opacity: 0; }
+            }
+    </style>
+</head>
+<body>
+
+
+    <!-- Three.js Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-circle">
+            <span class="cursor-arrow">></span>
+        </div>
+        <div class="cursor-brackets">
+            <div class="bracket top-left"></div>
+            <div class="bracket top-right"></div>
+            <div class="bracket bottom-left"></div>
+            <div class="bracket bottom-right"></div>
+        </div>
+        <div class="floating-object"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <img src="Tahlus-logo.png" alt="Tahlus Logo" class="logo-image">
+                </div>
+                <div class="logo-text-container">
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">HOME</a>
+                <a href="launch-skyshield.html" class="nav-link">LAUNCH SKYSHIELD</a>
+                <a href="careers.html" class="nav-link">CAREERS</a>
+            </div>
+            <button class="demo-button" onclick="window.location.href='launch-skyshield.html'">SCHEDULE A CONSULTATION</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero">
+        <!-- Video Background -->
+        <div class="hero-video-background">
+            <video autoplay muted loop playsinline>
+                <source src="12968109_3840_2160_24fps.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-video-overlay"></div>
+        </div>
+        
+
+        <div class="hero-content">
+            <h1 class="hero-title" style="font-size: 4.5rem; line-height: 1.2;">The Future of 911 is in the Sky</h1>
+            <p class="hero-subtitle">Powered by Tahlus</p>
+            <button class="learn-more-button" onclick="document.getElementById('how-it-works').scrollIntoView({behavior: 'smooth'})">LEARN MORE</button>
+        </div>
+    </main>
+
+    <!-- Video Selection Section -->
+    <section class="video-selection-section">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h2>Critical Responses Powered by AI</h2>
+            </div>
+            
+        <div class="video-container">
+            
+            <!-- Video Backgrounds -->
+            <div class="video-backgrounds">
+                <div class="video-bg active" data-video="law-enforcement">
+                    <video autoplay muted loop>
+                        <source src="13876733_3840_2160_24fps.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-bg" data-video="search-rescue">
+                    <video autoplay muted loop id="search-rescue-video">
+                        <source src="6235573-hd_1920_1080_25fps.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-bg" data-video="wildfire">
+                    <video autoplay muted loop>
+                        <source src="12772982_3840_2160_24fps.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+
+
+            <!-- Law Enforcement UI Overlay -->
+            <div class="law-enforcement-ui" data-video="law-enforcement">
+                <!-- Simple Top Bar -->
+                <div class="le-top-bar">
+                    <div class="le-logo">
+                        <img src="Tahlus-logo.png" alt="Tahlus" />
+                    </div>
+                    <div class="skyshield-center">
+                        <span>SKYSHIELD</span>
+                    </div>
+                    <div class="le-call-info">
+                        <div class="call-number">P1: 23-0048234</div>
+                        <div class="call-type">SUSPICIOUS VEHICLE</div>
+                    </div>
+                </div>
+                
+                <!-- Service Call Info Box -->
+                <div class="service-call-box">
+                    <div class="call-info">
+                        <div class="call-status">ACTIVE CALL</div>
+                        <div class="call-details">23-0048234 | SUSPICIOUS VEHICLE</div>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Altitude Bar -->
+                <div class="altitude-bar">
+                    <div class="altitude-scale">
+                        <div class="altitude-item">500ft</div>
+                        <div class="altitude-item">450ft</div>
+                        <div class="altitude-item">400ft</div>
+                        <div class="altitude-item">350ft</div>
+                        <div class="altitude-item">300ft</div>
+                        <div class="altitude-item">280ft</div>
+                        <div class="altitude-item">250ft</div>
+                        <div class="altitude-item">200ft</div>
+                        <div class="altitude-item">150ft</div>
+                        <div class="altitude-item">100ft</div>
+                    </div>
+                    <div class="altitude-value">280ft</div>
+                </div>
+                
+                <!-- Zoom Box -->
+                <div class="zoom-box">
+                    <div class="zoom-item">100x</div>
+                    <div class="zoom-item">50x</div>
+                    <div class="zoom-item">25x</div>
+                    <div class="zoom-item">10x</div>
+                    <div class="zoom-item">1x</div>
+                </div>
+
+
+            </div>
+
+            <!-- Search & Rescue UI Overlay -->
+            <div class="search-rescue-ui" data-video="search-rescue">
+                <!-- Simple Top Bar -->
+                <div class="le-top-bar">
+                    <div class="le-logo">
+                        <img src="Tahlus-logo.png" alt="Tahlus" />
+                    </div>
+                    <div class="skyshield-center">
+                        <span>SKYSHIELD</span>
+                    </div>
+                    <div class="le-call-info">
+                        <div class="call-number">P1: 23-0048235</div>
+                        <div class="call-type">MISSING PERSON</div>
+                    </div>
+                </div>
+                
+                <!-- Service Call Info Box -->
+                <div class="service-call-box">
+                    <div class="call-info">
+                        <div class="call-status">ACTIVE CALL</div>
+                        <div class="call-details">23-0048235 | MISSING HIKER</div>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Altitude Bar -->
+                <div class="altitude-bar">
+                    <div class="altitude-scale">
+                        <div class="altitude-item">500ft</div>
+                        <div class="altitude-item">450ft</div>
+                        <div class="altitude-item">400ft</div>
+                        <div class="altitude-item">350ft</div>
+                        <div class="altitude-item">300ft</div>
+                        <div class="altitude-item">280ft</div>
+                        <div class="altitude-item">250ft</div>
+                        <div class="altitude-item">200ft</div>
+                        <div class="altitude-item">150ft</div>
+                        <div class="altitude-item">100ft</div>
+                    </div>
+                    <div class="altitude-value">280ft</div>
+                </div>
+                
+                <!-- Zoom Box -->
+                <div class="zoom-box">
+                    <div class="zoom-item">100x</div>
+                    <div class="zoom-item">50x</div>
+                    <div class="zoom-item">25x</div>
+                    <div class="zoom-item">10x</div>
+                    <div class="zoom-item">1x</div>
+                </div>
+            </div>
+
+            <!-- Wildfire UI Overlay -->
+            <div class="wildfire-ui" data-video="wildfire">
+                <!-- Simple Top Bar -->
+                <div class="le-top-bar">
+                    <div class="le-logo">
+                        <img src="Tahlus-logo.png" alt="Tahlus" />
+                    </div>
+                    <div class="skyshield-center">
+                        <span>SKYSHIELD</span>
+                    </div>
+                    <div class="le-call-info">
+                        <div class="call-number">P1: 23-0048236</div>
+                        <div class="call-type">FIRE DETECTION</div>
+                    </div>
+                </div>
+                
+                <!-- Service Call Info Box -->
+                <div class="service-call-box">
+                    <div class="call-info">
+                        <div class="call-status">ACTIVE CALL</div>
+                        <div class="call-details">23-0048236 | WILDFIRE ALERT</div>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Altitude Bar -->
+                <div class="altitude-bar">
+                    <div class="altitude-scale">
+                        <div class="altitude-item">500ft</div>
+                        <div class="altitude-item">450ft</div>
+                        <div class="altitude-item">400ft</div>
+                        <div class="altitude-item">350ft</div>
+                        <div class="altitude-item">300ft</div>
+                        <div class="altitude-item">280ft</div>
+                        <div class="altitude-item">250ft</div>
+                        <div class="altitude-item">200ft</div>
+                        <div class="altitude-item">150ft</div>
+                        <div class="altitude-item">100ft</div>
+                    </div>
+                    <div class="altitude-value">280ft</div>
+                </div>
+                
+                <!-- Zoom Box -->
+                <div class="zoom-box">
+                    <div class="zoom-item">100x</div>
+                    <div class="zoom-item">50x</div>
+                    <div class="zoom-item">25x</div>
+                    <div class="zoom-item">10x</div>
+                    <div class="zoom-item">1x</div>
+                </div>
+            </div>
+
+            <!-- Bottom Selection Bar -->
+            <div class="selection-cards">
+                <div class="selection-card active" data-video="law-enforcement">
+                    <div class="card-content">
+                        <h3>LAW ENFORCEMENT</h3>
+                        <p class="card-description">Emergency response and public safety</p>
+                        <div class="active-indicator">
+                        </div>
+                    </div>
+                </div>
+                <div class="selection-card" data-video="search-rescue">
+                    <div class="card-content">
+                        <h3>SEARCH & RESCUE</h3>
+                        <p class="card-description">Emergency response operations</p>
+                        <div class="active-indicator">
+                        </div>
+                    </div>
+                </div>
+                <div class="selection-card" data-video="wildfire">
+                    <div class="card-content">
+                        <h3>WILDFIRE PREVENTION</h3>
+                        <p class="card-description">Early detection and monitoring systems</p>
+                        <div class="active-indicator">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="status-bar">
+                <div class="status-item active">
+                    <div class="status-dot"></div>
+                    <span class="status-text">SYSTEM ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span class="status-text">AUTONOMOUS MODE</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span class="status-text">THREAT DETECTED</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+        <section id="how-it-works" class="bg-white py-16 relative overflow-hidden">
+            <!-- Video Background Overlay -->
+            <div class="absolute inset-0 z-0">
+                <video autoplay muted loop class="w-full h-full object-cover opacity-10" id="how-it-works-video">
+                    <source src="13441641_1920_1080_30fps.mp4" type="video/mp4">
+                </video>
+                <!-- Blue overlay matching the site's gradient -->
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-blue-500/15 to-blue-800/25"></div>
+            </div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-2" style="font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">How Skyshield Works</h2>
+                <h3 class="text-2xl font-semibold mb-4" style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI Emergency Response System</h3>
+            </div>
+            
+            <!-- Side-by-Side Steps Layout -->
+            <div class="max-w-6xl mx-auto" style="display: flex; gap: 40px;">
+                <!-- Left Side - Step Navigation -->
+                <div class="step-navigation" style="flex: 0 0 300px;">
+                    <div class="step-item" onclick="showStep(1)" id="step-nav-1" style="cursor: pointer; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 15px; transition: all 0.3s ease; border-left: 4px solid transparent;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #6b7280; font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 600; min-width: 50px; min-height: 50px; line-height: 1;">1</div>
+                            <div class="step-title" style="font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; color: #6b7280;">Emergency Detected</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item" onclick="showStep(2)" id="step-nav-2" style="cursor: pointer; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 15px; transition: all 0.3s ease; border-left: 4px solid transparent;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #6b7280; font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 600; min-width: 50px; min-height: 50px; line-height: 1;">2</div>
+                            <div class="step-title" style="font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; color: #6b7280;">Drone Dispatched</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item" onclick="showStep(3)" id="step-nav-3" style="cursor: pointer; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 15px; transition: all 0.3s ease; border-left: 4px solid transparent;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #6b7280; font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 600; min-width: 50px; min-height: 50px; line-height: 1;">3</div>
+                            <div class="step-title" style="font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; color: #6b7280;">In-Transit Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Step Content -->
+                <div class="step-content-area" style="flex: 1;">
+                    <!-- Step 1 Content -->
+                    <div class="step-content" id="content-1" style="display: none; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 30px;">
+                        <h3 style="font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;">Emergency Detected</h3>
+                        <div class="step-image" style="width: 100%; height: 300px; border-radius: 8px; margin-bottom: 20px; overflow: hidden; position: relative;">
+                            <img src="AdobeStock_474663508.jpeg" alt="Emergency Detection Map" style="width: 100%; height: 100%; object-fit: cover;">
+                            
+                            <!-- Emergency Ping 1 -->
+                            <div style="position: absolute; top: 25%; left: 30%; z-index: 10;">
+                                <div class="ping-circle" style="width: 20px; height: 20px; background: #ff4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: ping 2s infinite;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                </div>
+                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite;"></div>
+                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite 0.5s;"></div>
+                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite 1s;"></div>
+                            </div>
+                            
+                            <!-- SkyShield Alert Panel -->
+                            <div style="position: absolute; bottom: 20px; right: 20px; z-index: 10; width: 240px;">
+                                <!-- Alert Header -->
+                                <div style="background: linear-gradient(90deg, #0019FF, #0055ff); border-radius: 8px 8px 0 0; padding: 6px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,25,255,0.3);">
+                                    <div style="width: 8px; height: 8px; background: #ff4444; border-radius: 50%; animation: pulse 1.5s infinite;"></div>
+                                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">SKYSHIELD ALERT</span>
+                                    <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 8px; color: white; opacity: 0.8;">LIVE</div>
+                                </div>
+                                
+                                <!-- Alert Content -->
+                                <div style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 0 0 8px 8px; padding: 12px; border: 1px solid rgba(0,25,255,0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+                                    <!-- Incident Grid -->
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                                        <div style="text-align: center; padding: 6px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #ff4444;">
+                                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Priority</div>
+                                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #ff4444; font-weight: 700;">P1</div>
+                                        </div>
+                                        <div style="text-align: center; padding: 6px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #0019FF;">
+                                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Distance</div>
+                                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #0019FF; font-weight: 700;">2.3mi</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Location & Details -->
+                                    <div style="margin-bottom: 10px;">
+                                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #333; font-weight: 600; margin-bottom: 2px;">2847 N Penn Ave</div>
+                                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666;">Shots Fired • 10:12am • ID: 23-0048234</div>
+                                    </div>
+                                    
+                                    <!-- Status Bar -->
+                                                                                         <div style="background: #e8f4fd; border-radius: 4px; padding: 8px; border-left: 4px solid #0019FF;">
+                                                         <div style="display: flex; align-items: center; gap: 6px;">
+                                                             <svg width="10" height="10" viewBox="0 0 24 24" fill="#0019FF">
+                                                                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                                             </svg>
+                                                             <span style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #0019FF; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Drone Deployed</span>
+                                                         </div>
+                                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="step-description" style="font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.7; color: #374151;">Skyshield integrates with 911 dispatch systems or smart sensors to automatically detect emergencies. Our AI filters incoming alerts, prioritizes threat levels, and triggers autonomous drone dispatch instantly.</p>
+                    </div>
+                    
+                                                        <!-- Step 2 Content -->
+                                    <div class="step-content" id="content-2" style="display: none; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 30px;">
+                                        <h3 style="font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;">Drone Dispatched</h3>
+                                        <div class="step-image" style="width: 100%; height: 300px; border-radius: 8px; margin-bottom: 20px; overflow: hidden; position: relative;">
+                                            <img src="AdobeStock_474663508.jpeg" alt="Drone Dispatch Map" style="width: 100%; height: 100%; object-fit: cover;">
+                                            
+                                            <!-- Emergency Ping 1 -->
+                                            <div style="position: absolute; top: 25%; left: 30%; z-index: 10;">
+                                                <div class="ping-circle" style="width: 20px; height: 20px; background: #ff4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: ping 2s infinite;">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite;"></div>
+                                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite 0.5s;"></div>
+                                                <div class="ping-ripple" style="position: absolute; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid #ff4444; border-radius: 50%; animation: ripple 2s infinite 1s;"></div>
+                                            </div>
+                                            
+                                                                                                                                      <!-- Flight Path 1 -->
+                                             <div style="position: absolute; top: 25%; left: 30%; z-index: 5; width: 0; height: 0;">
+                                                 <svg style="position: absolute; top: -150px; left: -150px; width: 400px; height: 300px; pointer-events: none;">
+                                                     <defs>
+                                                         <linearGradient id="fade1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                             <stop offset="0%" style="stop-color:white;stop-opacity:1" />
+                                                             <stop offset="45%" style="stop-color:red;stop-opacity:1" />
+                                                             <stop offset="55%" style="stop-color:red;stop-opacity:1" />
+                                                             <stop offset="100%" style="stop-color:white;stop-opacity:1" />
+                                                         </linearGradient>
+                                                     </defs>
+                                                     <path d="M 200 300 L 165 150" stroke="url(#fade1)" stroke-width="2" fill="none" stroke-dasharray="6,6"/>
+                                                 </svg>
+                                             </div>
+                                             
+                                             <!-- Animated Drone 1 -->
+                                             <img src="Drone-Vectors-[Recovered].png" alt="Drone 1" style="position: absolute; bottom: 48px; right: 323px; width: 20px; height: 20px; z-index: 7; animation: droneFlight1 4s linear infinite;">
+                                             
+                                             <!-- Flight Path 2 -->
+                                             <div style="position: absolute; top: 25%; left: 30%; z-index: 5; width: 0; height: 0;">
+                                                 <svg style="position: absolute; top: -150px; left: -150px; width: 400px; height: 300px; pointer-events: none;">
+                                                     <defs>
+                                                         <linearGradient id="fade2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                             <stop offset="0%" style="stop-color:white;stop-opacity:1" />
+                                                             <stop offset="45%" style="stop-color:red;stop-opacity:1" />
+                                                             <stop offset="55%" style="stop-color:red;stop-opacity:1" />
+                                                             <stop offset="100%" style="stop-color:white;stop-opacity:1" />
+                                                         </linearGradient>
+                                                     </defs>
+                                                     <path d="M 0 250 L 165 150" stroke="url(#fade2)" stroke-width="2" fill="none" stroke-dasharray="6,6"/>
+                                                 </svg>
+                                             </div>
+                                             
+                                             <!-- Animated Drone 2 -->
+                                             <img src="Drone-Vectors-[Recovered].png" alt="Drone 2" style="position: absolute; bottom: 108px; left: 16px; width: 20px; height: 20px; z-index: 7; animation: droneFlight2 4s linear infinite;">
+                                             
+                                             <!-- Launch Spot 1 (Right side) -->
+                                             <img src="Tahlus-W--Square.png" alt="Launch Spot 1" style="position: absolute; bottom: 48px; right: 323px; width: 25px; height: 25px; z-index: 6;">
+                                             
+                                             <!-- Launch Spot 2 (Left side) -->
+                                             <img src="Tahlus-W--Square.png" alt="Launch Spot 2" style="position: absolute; bottom: 108px; left: 1px; width: 25px; height: 25px; z-index: 6;">
+                                             
+                                             <!-- SkyShield Alert Panel -->
+                                             <div style="position: absolute; bottom: 20px; right: 20px; z-index: 10; width: 240px;">
+                                                 <!-- Alert Header -->
+                                                 <div style="background: linear-gradient(90deg, #0019FF, #0055ff); border-radius: 8px 8px 0 0; padding: 6px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,25,255,0.3);">
+                                                     <div style="width: 8px; height: 8px; background: #ff4444; border-radius: 50%; animation: pulse 1.5s infinite;"></div>
+                                                     <span style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">SKYSHIELD ALERT</span>
+                                                     <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 8px; color: white; opacity: 0.8;">LIVE</div>
+                                                 </div>
+                                                 
+                                                 <!-- Alert Content -->
+                                                 <div style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 0 0 8px 8px; padding: 12px; border: 1px solid rgba(0,25,255,0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+                                                     <!-- Incident Grid -->
+                                                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                                                         <div style="text-align: center; padding: 6px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #ff4444;">
+                                                             <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Priority</div>
+                                                             <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #ff4444; font-weight: 700;">P1</div>
+                                                         </div>
+                                                         <div style="text-align: center; padding: 6px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #0019FF;">
+                                                             <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Distance</div>
+                                                             <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #0019FF; font-weight: 700;">2.3mi</div>
+                                                         </div>
+                                                     </div>
+                                                     
+                                                     <!-- Location & Details -->
+                                                     <div style="margin-bottom: 10px;">
+                                                         <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #333; font-weight: 600; margin-bottom: 2px;">2847 N Penn Ave</div>
+                                                         <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #666;">Shots Fired • 10:12am • ID: 23-0048234</div>
+                                                     </div>
+                                                     
+                                                     <!-- Status Bar -->
+                                                     <div style="background: #e8f4fd; border-radius: 4px; padding: 8px; border-left: 4px solid #0019FF;">
+                                                         <div style="display: flex; align-items: center; gap: 6px;">
+                                                             <svg width="10" height="10" viewBox="0 0 24 24" fill="#0019FF">
+                                                                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                                                             <span style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #0019FF; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Drones Enroute</span>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                             </div>
+                                        </div>
+                                        <p class="step-description" style="font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.7; color: #374151;">AI handles autonomous takeoff, flight path optimization, and obstacle avoidance no pilot required. Each drone is trained to follow jurisdictional airspace and fly the most efficient route in seconds.</p>
+                                    </div>
+                    
+                    <!-- Step 3 Content -->
+                    <div class="step-content" id="content-3" style="display: none; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 30px;">
+                        <h3 style="font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;">In-Transit Monitoring</h3>
+                        <div class="step-image" style="width: 100%; height: 300px; border-radius: 8px; margin-bottom: 20px; overflow: hidden; position: relative;">
+                            <video autoplay loop muted style="width: 100%; height: 100%; object-fit: cover;">
+                                <source src="12558379_3840_2160_24fps.mp4" type="video/mp4">
+                            </video>
+                            
+                            <!-- Drone Camera Targeting Boxes -->
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5;">
+                                <!-- Center Crosshair -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 50%;">
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background: rgba(255, 255, 255, 0.9); border-radius: 50%;"></div>
+                                </div>
+                                
+                                <!-- Corner Targeting Boxes -->
+                                <div style="position: absolute; top: -60px; left: -60px; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.6); border-right: none; border-bottom: none;"></div>
+                                <div style="position: absolute; top: -60px; right: -60px; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.6); border-left: none; border-bottom: none;"></div>
+                                <div style="position: absolute; bottom: -60px; left: -60px; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.6); border-right: none; border-top: none;"></div>
+                                <div style="position: absolute; bottom: -60px; right: -60px; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.6); border-left: none; border-top: none;"></div>
+                            </div>
+                        </div>
+                        <p class="step-description" style="font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.7; color: #374151;">Real-time drone video with GPS and altitude tracking provides decision-makers with situational insight before units arrive on-scene.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAA Disclaimer -->
+            <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(0, 25, 255, 0.05); border: 1px solid rgba(0, 25, 255, 0.2); border-radius: 8px;">
+                <p style="font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 400; color: #6B7280; line-height: 1.5; margin: 0;">
+                    FAA approval is required. Our team will assist your organization in obtaining the necessary waivers.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6" style="font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; color: white;">Ready to deploy Skyshield in your city?</h2>
+            <p class="text-xl text-blue-100 mb-8" style="font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 400; line-height: 1.6; color: rgba(255, 255, 255, 0.9);">Join the future of emergency response. Contact our team to begin the FAA waiver process and equip your department with advanced drone capabilities.</p>
+            <button class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-50 transition-colors duration-300 shadow-lg hover:shadow-xl" style="font-family: 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;" onclick="window.location.href='launch-skyshield.html'">
+                Contact Us
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+
+
+        <!-- Bottom Footer -->
+        <div class="bottom-footer">
+            <div class="bottom-left">
+                <p class="copyright">© 2025 TAHLUS LABS</p>
+            </div>
+            <div class="bottom-right">
+                <div class="footer-logo">
+                    <span class="logo-text">TAHLUS</span>
+                    <span class="trademark">®</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SKYSHIELD Slide-up Overlay -->
+    <div class="skyshield-overlay" id="skyshield-overlay">
+        <div class="skyshield-overlay-content">
+            <div class="skyshield-overlay-header">
+                <div class="header-left">
+                    <div class="system-name">▢▢▢ ALL-IN-ONE AIR SUPPORT SYSTEM</div>
+                    <h2>Skyshield: The Future of<br>Drone-First Response</h2>
+                </div>
+                <div class="header-right">
+                    <p>A fully end-to-end, next-generation autonomous aerial solution built specifically for public safety agencies.</p>
+                    <button class="demo-request-btn" onclick="window.location.href='launch-skyshield.html'">REQUEST A DEMO ></button>
+                </div>
+            </div>
+            
+            <div class="skyshield-overlay-body">
+                <div class="how-it-works-grid">
+                    <div class="work-step-box">
+                        <div class="step-icon">🚨</div>
+                        <div class="step-content">
+                            <div class="step-title">INCIDENT DETECTED</div>
+                            <div class="step-details">911 call or sensor alert</div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-step-box drone-launch-box">
+                        <div class="map-container">
+                            <div class="map-background"></div>
+                            <div class="flight-path"></div>
+                            <img src="Tahlus-W--Square.png" alt="Tahlus Drone" class="drone-vector">
+                            <img src="3845430-middle.png" alt="Emergency Location" class="emergency-vector">
+                            <div class="emergency-pulse"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title">DRONE LAUNCHES</div>
+                            <div class="step-details">Instantly deployed from launch site</div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-step-box">
+                        <div class="step-icon">📡</div>
+                        <div class="step-content">
+                            <div class="step-title">LIVE VIDEO FEED</div>
+                            <div class="step-details">Real-time HD video sent to command</div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-step-box">
+                        <div class="step-icon">👮</div>
+                        <div class="step-content">
+                            <div class="step-title">OFFICERS RESPOND</div>
+                            <div class="step-details">Teams arrive with intel</div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-step-box">
+                        <div class="step-icon">🧠</div>
+                        <div class="step-content">
+                            <div class="step-title">DATA STORED</div>
+                            <div class="step-details">Incident logged and archived securely</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-panel">
+                    <div class="panel-header">ACTIVE FLIGHTS</div>
+                    <div class="flight-entries">
+                        <div class="flight-entry">
+                            <div class="drone-icon">🚁</div>
+                            <div class="flight-info">
+                                <div class="drone-name">TAHLUS DRONE: SKY-1</div>
+                                <div class="flight-data">280ft | 45mph | 23SKY001</div>
+                            </div>
+                        </div>
+                        <div class="flight-entry">
+                            <div class="drone-icon">🚁</div>
+                            <div class="flight-info">
+                                <div class="drone-name">TAHLUS DRONE: SKY-2</div>
+                                <div class="flight-data">150ft | 0mph | 23SKY002</div>
+                            </div>
+                        </div>
+                        <div class="flight-entry">
+                            <div class="drone-icon">🚁</div>
+                            <div class="flight-info">
+                                <div class="drone-name">TAHLUS DRONE: SKY-3</div>
+                                <div class="flight-data">450ft | 52mph | 23SKY003</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="close-overlay" id="close-overlay">×</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Slow down the video in the How It Works section
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('#how-it-works video');
+            if (video) {
+                video.playbackRate = 0.6; // Play at 60% speed
+                video.preload = 'metadata'; // Optimize loading
+                video.playsInline = true; // Better mobile performance
+            }
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Tahlus Labs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Nuclear option - override ALL form styling */
+        input, select, textarea {
+            background: white !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 12px !important;
+            outline: none !important;
+            color: #333 !important;
+            box-shadow: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            background: white !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        /* Override any existing CSS */
+        .application-form input,
+        .application-form select,
+        .application-form textarea,
+        .pilot-section input,
+        .pilot-section select,
+        .pilot-section textarea,
+        .container input,
+        .container select,
+        .container textarea,
+        form input,
+        form select,
+        form textarea {
+            background: white !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 12px !important;
+            outline: none !important;
+            color: #333 !important;
+            box-shadow: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+        }
+        /* Subtle benefit box styling */
+        .benefit-item {
+            background: #f8f9fa !important;
+            border: 1px solid #e9ecef !important;
+            border-radius: 6px !important;
+            padding: 20px !important;
+            transition: border-color 0.2s ease !important;
+        }
+        .benefit-item:hover {
+            border-color: #0019FF !important;
+        }
+        .benefits-grid .benefit-item {
+            background: #f8f9fa !important;
+            border: 1px solid #e9ecef !important;
+            border-radius: 6px !important;
+            padding: 20px !important;
+            transition: border-color 0.2s ease !important;
+        }
+        .benefits-grid .benefit-item:hover {
+            border-color: #0019FF !important;
+        }
+        /* Subtle benefit box text */
+        .benefit-item h3 {
+            color: #333 !important;
+            font-weight: 500 !important;
+            margin-bottom: 8px !important;
+        }
+        .benefit-item p {
+            color: #666 !important;
+            line-height: 1.4 !important;
+        }
+        /* Subtle contact form styling */
+        .application-form {
+            background: #f8f9fa !important;
+            border: 1px solid #0019FF !important;
+            border-radius: 6px !important;
+            padding: 25px !important;
+        }
+        .pilot-section .application-form {
+            background: #f8f9fa !important;
+            border: 1px solid #0019FF !important;
+            border-radius: 6px !important;
+            padding: 25px !important;
+        }
+        /* Careers page box styling */
+        .message-box {
+            background: #f8f9fa !important;
+            border: 1px solid #e9ecef !important;
+            border-radius: 6px !important;
+            padding: 20px !important;
+            transition: border-color 0.2s ease !important;
+        }
+        .message-box:hover {
+            border-color: #0019FF !important;
+        }
+        .highlight-item {
+            background: #f8f9fa !important;
+            border: 1px solid #e9ecef !important;
+            border-radius: 6px !important;
+            padding: 20px !important;
+            transition: border-color 0.2s ease !important;
+        }
+        .highlight-item:hover {
+            border-color: #0019FF !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Three.js Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-circle">
+            <span class="cursor-arrow">></span>
+        </div>
+        <div class="cursor-brackets">
+            <div class="bracket top-left"></div>
+            <div class="bracket top-right"></div>
+            <div class="bracket bottom-left"></div>
+            <div class="bracket bottom-right"></div>
+        </div>
+        <div class="floating-object"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <img src="Tahlus-logo.png" alt="Tahlus Logo" class="logo-image">
+                </div>
+                <div class="logo-text-container">
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">HOME</a>
+
+                <a href="launch-skyshield.html" class="nav-link">LAUNCH SKYSHIELD</a>
+                <a href="careers.html" class="nav-link active">CAREERS</a>
+            </div>
+            <button class="demo-button" onclick="window.location.href='launch-skyshield.html'">SCHEDULE A CONSULTATION</button>
+        </div>
+    </nav>
+
+    <!-- Careers Content Section -->
+    <section class="careers-section" style="margin-top: 40px; background: white;">
+        <div class="container">
+            <div class="careers-content">
+                <div class="careers-message">
+                    <h2 style="font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 2rem;">No Open Positions</h2>
+                    <p>We're sorry, but there are currently no open roles at Tahlus Labs.</p>
+                    
+                    <div class="message-box">
+                        <h3 style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 2rem;">Stay Connected</h3>
+                        <p>While we don't have any positions open right now, we're always looking for exceptional talent. Feel free to reach out and share your background with us.</p>
+                        
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-label">Email:</span>
+                                <span class="contact-value">mus@tahluslabs.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-label">Subject:</span>
+                                <span class="contact-value">Future Opportunities</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="company-info">
+                        <h3 style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 2rem;">About Our Team</h3>
+                        <p>Tahlus Labs is a specialized company focused on autonomous aerial systems. Our team consists of experts in robotics, AI, aerospace engineering, and defense technology.</p>
+                        
+                        <div class="team-highlights">
+                            <div class="highlight-item">
+                                <h4 style="font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Innovation Focus</h4>
+                                <p>Working on the cutting edge of autonomous technology</p>
+                            </div>
+                            <div class="highlight-item">
+                                <h4 style="font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Mission-Driven</h4>
+                                <p>Creating solutions that make a real-world impact</p>
+                            </div>
+                            <div class="highlight-item">
+                                <h4 style="font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; background: linear-gradient(45deg, #0019FF, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Expert Team</h4>
+                                <p>Collaborating with industry leaders and specialists</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <!-- Bottom Footer -->
+        <div class="bottom-footer">
+            <div class="bottom-left">
+                <p class="copyright">© 2025 TAHLUS LABS</p>
+            </div>
+            <div class="bottom-right">
+                <div class="footer-logo">
+                    <span class="logo-text">TAHLUS</span>
+                    <span class="trademark">®</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

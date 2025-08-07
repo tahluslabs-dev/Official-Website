@@ -1,0 +1,21 @@
+# Exclude the Tahlus-Dashboard folder (it's a separate project)
+Tahlus-Dashboard/
+
+# Common files to ignore
+.DS_Store
+*.log
+node_modules/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db 
