@@ -1,6 +1,12 @@
 # Exclude the Tahlus-Dashboard folder (it's a separate project)
 Tahlus-Dashboard/
 
+# Large video files (exceed GitHub's 100MB limit)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
 # Common files to ignore
 .DS_Store
 *.log
